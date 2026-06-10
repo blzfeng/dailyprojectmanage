@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析信息管理系统</title>
+    <link rel="stylesheet" href="/css/app.css?v=20260610a">
+</head>
+<body>
+
+<!-- ===== Main App Section ===== -->
+<div id="appSection" class="app" style="display:flex">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-info">
+            <div class="sys-name">数据分析信息管理系统</div>
+            <div class="user-section">
+                <div class="user-avatar"><img src="/images/avatar.png" alt="logo" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                <div class="user-detail">
+                    <span class="user-name">金牌数据分析</span>
+                    <span class="user-role">admin</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-menu-group">主栏目</div>
+            <div class="sidebar-menu-category" id="menuCategory1">
+                <span class="menu-arrow" id="arrow1">▸</span>
+                01 指标信息
+            </div>
+            <div class="sidebar-item sub-item" data-tab="data" style="display:none">
+                <span class="menu-icon">📊</span> 数据展示
+            </div>
+            <div class="sidebar-item sub-item" data-tab="manage" style="display:none">
+                <span class="menu-icon">⚙️</span> 行管理
+            </div>
+            <div class="sidebar-menu-category" id="menuCategory2">
+                <span class="menu-arrow" id="arrow2">▸</span>
+                02 企业宣传
+            </div>
+            <div class="sidebar-item sub-item" data-tab="promo" style="display:none">
+                <span class="menu-icon">📣</span>
+                企宣汇总数据
+            </div>
+            <div class="sidebar-menu-category" id="menuCategory3">
+                <span class="menu-arrow" id="arrow3">▸</span>
+                03 基地品质
+            </div>
+            <div class="sidebar-item sub-item" data-tab="quality-monthly" style="display:none">
+                <span class="menu-icon">📋</span> 基地品质月报
+            </div>
+            <div class="sidebar-menu-subcategory" id="menuSubCategory1" style="display:none">
+                <span class="menu-arrow-sub" id="arrowSub1">▸</span>
+                基地品质周报
+            </div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-1" style="display:none">一次交验合格率</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-2" style="display:none">G9指标</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-3" style="display:none">G6门墙</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-4" style="display:none">大家装、返修、样板指标</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-5" style="display:none">六大专项</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-6" style="display:none">加权值</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-7" style="display:none">厨柜零售</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-8" style="display:none">衣柜零售</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-9" style="display:none">木门零售</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-10" style="display:none">厨柜工程</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-11" style="display:none">衣柜工程</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-12" style="display:none">木门工程</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-13" style="display:none">精装批次</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-14" style="display:none">重做返修+检出率</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-15" style="display:none">试装</div>
+            <div class="sidebar-item sub-sub-item" data-tab="quality-weekly-16" style="display:none">拆包</div>
+            <div class="sidebar-menu-category" id="menuCategory4">
+                <span class="menu-arrow" id="arrow4">▸</span>
+                04 基地品质周例会报告
+            </div>
+            <div class="sidebar-item sub-item" data-tab="quality-meeting-6" style="display:none">内部一次交验合格率</div>
+            <div class="sidebar-item sub-item" data-tab="quality-meeting-7" style="display:none">拆包合格率</div>
+            <div class="sidebar-item sub-item" data-tab="quality-meeting-8" style="display:none">试装合格率</div>
+            <div class="sidebar-item sub-item" data-tab="quality-meeting-9" style="display:none">制造改善汇报</div>
+            <div class="sidebar-item sub-item" data-tab="quality-meeting-10" style="display:none">沟通事项</div>
+            <div class="sidebar-menu-subcategory" id="menuSubCategoryBoard" style="display:none">
+                <span class="menu-arrow-sub" id="arrowSubBoard">▸</span>
+                04-01 利用率
+            </div>
+            <div class="sidebar-item sub-sub-item" data-tab="board-utilization-status" style="display:none">26年1-12月现状</div>
+            <div class="sidebar-item sub-sub-item" data-tab="board-return-kpi" style="display:none">退库指标</div>
+            <div class="sidebar-menu-category" id="menuCategory5">
+                <span class="menu-arrow" id="arrow5">▸</span>
+                05 品质管理部-周经营会
+            </div>
+            <div class="sidebar-item sub-item" data-tab="quality-qjy-1" style="display:none">指标</div>
+            <div class="sidebar-item sub-item" data-tab="quality-qjy-2" style="display:none">现状</div>
+            <div class="sidebar-item sub-item" data-tab="quality-qjy-3" style="display:none">偏差分析及行动计划</div>
+            <div class="sidebar-item sub-item" data-tab="quality-qjy-4" style="display:none">沟通事项</div>
+            <div class="sidebar-menu-category" id="menuCategory6">
+                <span class="menu-arrow" id="arrow6">▸</span>
+                06 满意度调查
+            </div>
+            <div class="sidebar-item sub-item" data-tab="survey-questionnaire" style="display:none">
+                <span class="menu-icon">📝</span> 满意度调查问卷
+            </div>
+            <div class="sidebar-item sub-item" data-tab="sy-staff-roster" style="display:none">
+                <span class="menu-icon">👥</span> 泗阳花名册详情
+            </div>
+
+            <div class="sidebar-menu-category" id="menuCategory7">
+                <span class="menu-arrow" id="arrow7">▸</span>
+                07 制造二厂KPI数据完成值
+            </div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s2" style="display:none"><span class="menu-icon">📊</span> BI</div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s3" style="display:none"><span class="menu-icon">📊</span> 固定和变动成本</div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s4" style="display:none"><span class="menu-icon">📊</span> 万元成本</div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s5" style="display:none"><span class="menu-icon">📊</span> 耗材</div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s6" style="display:none"><span class="menu-icon">📊</span> 2026年月完成情况</div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s7" style="display:none"><span class="menu-icon">📊</span> 分析及下阶段目标</div>
+            <div class="sidebar-item sub-item" data-tab="mfg2-kpi-s8" style="display:none"><span class="menu-icon">📊</span> 沟通事项</div>
+            <div class="sidebar-menu-category" id="menuCategory8">
+                <span class="menu-arrow" id="arrow8">▸</span>
+                08 技术部月数据
+            </div>
+            <div class="sidebar-menu-subcategory" id="menuSubCategoryTechMay" style="display:none">
+                <span class="menu-arrow-sub" id="arrowSubTechMay">▸</span>
+                2026技术部-5月
+            </div>
+            <div class="sidebar-item sub-sub-item" data-tab="tech-may-2026-kpi" style="display:none">2026年指标</div>
+            <div class="sidebar-item sub-sub-item" data-tab="tech-may-review-kpi" style="display:none">回顾-指标完成</div>
+            <div class="sidebar-item sub-sub-item" data-tab="tech-may-analysis" style="display:none">分析及下阶段目标</div>
+            <div class="sidebar-item sub-sub-item" data-tab="tech-may-key-actions" style="display:none">关键举措</div>
+            <div class="sidebar-item sub-sub-item" data-tab="tech-may-communication" style="display:none">沟通事项</div>
+            <div class="sidebar-item sub-sub-item" data-tab="tech-may-score-trend" style="display:none">部门指标得分趋势图</div>
+            <div class="sidebar-menu-category" id="menuCategory9">
+                <span class="menu-arrow" id="arrow9">▸</span>
+                09 基地运营指标
+            </div>
+            <div class="sidebar-item sub-item" data-tab="base-kpi-2026" style="display:none">
+                <span class="menu-icon">📊</span> 2026基地运营指标
+            </div>
+            <div class="sidebar-menu-category" id="menuCategory10">
+                <span class="menu-arrow" id="arrow10">▸</span>
+                10 MES试组装端口
+            </div>
+            <div class="sidebar-item sub-item" data-tab="mes-trial-assembly" style="display:none">
+                <span class="menu-icon">🔧</span> MES试组装
+            </div>
+            <div class="sidebar-menu-category" id="menuCategory11">
+                <span class="menu-arrow" id="arrow11">▸</span>
+                11 生管课26年周报
+            </div>
+            <div class="sidebar-item sub-item" data-tab="kpi_indicators" style="display:none">课室26年指标</div>
+            <div class="sidebar-item sub-item" data-tab="work_plan" style="display:none">下周工作计划</div>
+            <div class="sidebar-item sub-item" data-tab="resource_needs" style="display:none">资源需求</div>
+            <div class="sidebar-menu-category" id="menuCategory12">
+                <span class="menu-arrow" id="arrow12">▸</span>
+                12 生产管理部
+            </div>
+            <div class="sidebar-item sub-item" data-tab="dept_weekly_indicators" style="display:none">部门周指标</div>
+            <div class="sidebar-item sub-item" data-tab="dept_weekly_plan" style="display:none">部门周计划</div>
+            <div class="sidebar-menu-category" id="menuCategory13">
+                <span class="menu-arrow" id="arrow13">▸</span>
+                13 泗阳基地周例会
+            </div>
+            <div class="sidebar-item sub-item" data-tab="sy_order_yoy" style="display:none">累计接单同比</div>
+            <div class="sidebar-item sub-item" data-tab="sy_data_may" style="display:none">5月同比数据</div>
+            <div class="sidebar-item sub-item" data-tab="sy_monthly_plan" style="display:none">月度规划达成</div>
+            <div class="sidebar-item sub-item" data-tab="sy_wow_order" style="display:none">周环比接单</div>
+            <div class="sidebar-item sub-item" data-tab="sy_base_delivery" style="display:none">基地交付数据</div>
+            <div class="sidebar-item sub-item" data-tab="sy_risk_assess" style="display:none">待上线结存风险评估</div>
+            <div class="sidebar-item sub-item" data-tab="sy_delivery_kpi" style="display:none">交付专项达成数据</div>
+            <div class="sidebar-item sub-item" data-tab="sy_prod_cycle" style="display:none">生产周期数据</div>
+            <div class="sidebar-item sub-item" data-tab="sy_comm_needs" style="display:none">需求沟通事项</div>
+            <div class="sidebar-menu-category" id="menuCategory14">
+                <span class="menu-arrow" id="arrow14">▸</span>
+                14 优化利用率
+            </div>
+            <div class="sidebar-item sub-item" data-tab="opt_target_3m" style="display:none">未来3个月目标</div>
+            <div class="sidebar-item sub-item" data-tab="opt_analysis" style="display:none">现状分析</div>
+            <div class="sidebar-menu-category" id="menuCategory15">
+                <span class="menu-arrow" id="arrow15">▸</span>
+                15 26年月薪资核算
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-monthly" style="display:none">
+                <span class="menu-icon">💰</span> 月薪资核算
+            </div>
+            <div class="sidebar-menu-category" id="menuCategory16">
+                <span class="menu-arrow" id="arrow16">▸</span>
+                16 上岗证
+            </div>
+            <div class="sidebar-item sub-item" data-tab="license-exam-score" style="display:none">
+                <span class="menu-icon">📜</span> 上岗证考试成绩
+            </div>
+            <div class="sidebar-menu-category" id="menuCategory17">
+                <span class="menu-arrow" id="arrow17">▸</span>
+                17 薪资汇总表
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-renlichi" style="display:none">
+                <span class="menu-icon">📊</span> 人力成本
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-detail25" style="display:none">
+                <span class="menu-icon">📋</span> 25年工资明细
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-pivot" style="display:none">
+                <span class="menu-icon">🔢</span> 透视
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-yearbonus" style="display:none">
+                <span class="menu-icon">🎁</span> 年终奖
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-detail26" style="display:none">
+                <span class="menu-icon">📋</span> 26年工资明细
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-sbu" style="display:none">
+                <span class="menu-icon">🏭</span> SBU
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-rushfee" style="display:none">
+                <span class="menu-icon">⚡</span> 加急费
+            </div>
+            <div class="sidebar-item sub-item" data-tab="salary-summary-dividend26" style="display:none">
+                <span class="menu-icon">💸</span> 26年分红
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <span style="font-size:12px;color:#8899aa">v1.0</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <header class="app-header">
+            <div class="header-left">
+                <span class="breadcrumb"><span id="breadcrumbHome" class="bc-link">首页</span> / <span id="breadcrumbCat" class="bc-link">指标信息</span> / <span id="breadcrumbTab">数据展示</span></span>
+            </div>
+            <div class="header-right">
+                <div id="errorBanner" class="error-banner" style="display:none"></div>
+                <div class="header-user">
+                    <div class="header-avatar"><img src="/images/avatar.png" alt="logo" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+                    <span>金牌数据分析</span>
+                </div>
+            </div>
+        </header>
+        <main class="main-content" id="mainContent">
+            <div class="loading">加载中...</div>
+        </main>
+    </div>
+</div>
+
+<script src="/js/api.js?v=20260610a"></script>
+<script src="/js/app.js?v=20260610a"></script>
+</body>
+</html>

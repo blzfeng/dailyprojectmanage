@@ -1,0 +1,59 @@
+# Maven & Java
+target/
+*.jar
+*.war
+*.class
+
+# IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# 敏感配置（含数据库密码、钉钉密钥）
+backend/src/main/resources/application.properties
+backend/src/main/resources/application.properties.bak
+deploy/application.properties
+
+# 日志文件
+*.log
+*.log.err
+logs/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 编译产物 & 调试文件
+*.exe
+*.pdb
+*.dll
+*.deps.json
+*.runtimeconfig.json
+
+# .NET 构建目录
+launcher/bin/
+launcher/obj/
+
+# 运行时上传的图片（业务数据，不入库）
+launcher/images/
+images/
+
+# 临时/测试目录
+test_temp/
+
+# 运行时生成
+ecosystem.config.cjs
+freeze_test.*
+inspect_ref.*
+scroll_test.*
+ref_page.png
+scroll_test.png
+
+# Claude Code 本地配置
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

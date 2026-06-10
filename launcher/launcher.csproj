@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ApplicationIcon />
+    <StartupObject>Program</StartupObject>
+    <AssemblyName>DailyProjectManage</AssemblyName>
+    <RootNamespace />
+    <AssemblyTitle />
+    <AssemblyVersion />
+    <FileVersion />
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="daily-project-manage-1.0.0.jar">
+      <LogicalName>daily-project-manage-1.0.0.jar</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

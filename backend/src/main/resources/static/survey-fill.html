@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>问卷填写</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+               background: #f5f6fa; color: #222; min-height: 100vh; }
+        .sf-wrap { max-width: 680px; margin: 0 auto; padding: 16px 12px 40px; }
+        .sf-header { background: #fff; border-radius: 12px; padding: 24px 20px 18px;
+                     margin-bottom: 14px; box-shadow: 0 1px 6px rgba(0,0,0,.07); }
+        .sf-title { font-size: 20px; font-weight: 700; color: #1a1a2e; line-height: 1.4; }
+        .sf-desc  { margin-top: 8px; font-size: 14px; color: #888; }
+        .sf-card  { background: #fff; border-radius: 10px; padding: 18px 16px;
+                    margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+        .sf-emp-label { font-size: 14px; color: #555; margin-bottom: 8px; font-weight: 600; }
+        .sf-emp-input { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px;
+                        padding: 10px 12px; font-size: 15px; outline: none; transition: border .2s; }
+        .sf-emp-input:focus { border-color: #1677ff; }
+        .q-num  { font-size: 12px; color: #1677ff; font-weight: 700; margin-bottom: 6px; }
+        .q-star { color: #f5222d; }
+        .q-text { font-size: 15px; font-weight: 600; color: #222; line-height: 1.6; margin-bottom: 12px; }
+        .q-opts { display: flex; flex-direction: column; gap: 8px; }
+        .q-opt  { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+                  border: 1.5px solid #e8e8e8; border-radius: 8px; cursor: pointer;
+                  transition: all .15s; font-size: 14px; color: #333; }
+        .q-opt:hover { border-color: #1677ff; background: #f0f7ff; }
+        .q-opt input { margin-top: 2px; flex-shrink: 0; accent-color: #1677ff; width: 16px; height: 16px; }
+        .q-opt.selected { border-color: #1677ff; background: #e8f3ff; color: #0050b3; font-weight: 600; }
+        .q-textarea { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px;
+                      padding: 10px 12px; font-size: 14px; resize: vertical; min-height: 90px;
+                      outline: none; font-family: inherit; transition: border .2s; }
+        .q-textarea:focus { border-color: #1677ff; }
+        .sf-submit-wrap { text-align: center; margin-top: 20px; }
+        .sf-submit-btn { background: #1677ff; color: #fff; border: none; border-radius: 10px;
+                         padding: 14px 48px; font-size: 16px; font-weight: 700; cursor: pointer;
+                         width: 100%; max-width: 320px; transition: background .2s; }
+        .sf-submit-btn:hover { background: #0958d9; }
+        .sf-submit-btn:disabled { background: #b0c8f7; cursor: not-allowed; }
+        .sf-success { text-align: center; padding: 60px 20px; }
+        .sf-success-icon { font-size: 64px; margin-bottom: 16px; }
+        .sf-success-title { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+        .sf-success-sub { font-size: 14px; color: #888; }
+        .sf-loading { text-align: center; padding: 80px 20px; color: #888; font-size: 15px; }
+        .sf-error { text-align: center; padding: 60px 20px; color: #f5222d; font-size: 15px; }
+    </style>
+</head>
+<body>
+<div class="sf-wrap" id="app">
+    <div class="sf-loading">加载中...</div>
+</div>
+
+<script>
+(function () {
+    var app = document.getElementById('app');
+    var params = new URLSearchParams(location.search);
+    var surveyId = parseInt(params.get('id'));
+    var empFromUrl = (params.get('emp') || '').trim();
+
+    if (!surveyId) {
+        app.innerHTML = '<div class="sf-error">问卷链接无效，请重新获取</div>';
+        return;
+    }
+
+    var detail = null;
+
+    fetch('/api/survey/questionnaires/' + surveyId)
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+            if (!json.success) throw new Error(json.message);
+            detail = json.data;
+            renderForm(detail);
+        })
+        .catch(function (err) {
+            app.innerHTML = '<div class="sf-error">加载失败：' + err.message + '</div>';
+        });
+
+    function renderForm(d) {
+        var qHtml = (d.questions || []).map(function (q, qi) {
+            var inputHtml = '';
+            if (q.questionType === 'text') {
+                inputHtml = '<textarea class="q-textarea" data-qid="' + q.id + '" rows="4" placeholder="请输入您的想法..."></textarea>';
+            } else if (q.questionType === 'multi') {
+                inputHtml = '<div class="q-opts">' +
+                    (q.options || []).map(function (o) {
+                        return '<label class="q-opt" data-oid="' + o.id + '">' +
+                            '<input type="checkbox" name="q_' + q.id + '" value="' + o.id + '" data-text="' + escHtml(o.optionText) + '">' +
+                            '<span>' + escHtml(o.optionText) + '</span></label>';
+                    }).join('') + '</div>';
+            } else {
+                inputHtml = '<div class="q-opts">' +
+                    (q.options || []).map(function (o) {
+                        return '<label class="q-opt" data-oid="' + o.id + '">' +
+                            '<input type="radio" name="q_' + q.id + '" value="' + o.id + '" data-text="' + escHtml(o.optionText) + '">' +
+                            '<span>' + escHtml(o.optionText) + '</span></label>';
+                    }).join('') + '</div>';
+            }
+            return '<div class="sf-card" data-qid="' + q.id + '" data-type="' + q.questionType + '" data-text="' + escHtml(q.questionText) + '" data-required="' + q.isRequired + '">' +
+                '<div class="q-num">Q' + (qi + 1) + (q.isRequired ? ' <span class="q-star">*</span>' : '') + '</div>' +
+                '<div class="q-text">' + escHtml(q.questionText) + '</div>' +
+                inputHtml + '</div>';
+        }).join('');
+
+        app.innerHTML =
+            '<div class="sf-header">' +
+            '<div class="sf-title">📋 ' + escHtml(d.name) + '</div>' +
+            (d.description ? '<div class="sf-desc">' + escHtml(d.description) + '</div>' : '') +
+            '</div>' +
+            (empFromUrl ? '' :
+                '<div class="sf-card">' +
+                '<div class="sf-emp-label">员工编号 <span class="q-star">*</span></div>' +
+                '<input type="text" id="empNo" class="sf-emp-input" placeholder="请输入您的钉钉工号">' +
+                '</div>') +
+            qHtml +
+            '<div class="sf-submit-wrap"><button class="sf-submit-btn" id="submitBtn">提交问卷</button></div>';
+
+        // 选项高亮
+        app.addEventListener('change', function (e) {
+            var inp = e.target;
+            if (inp.type === 'radio') {
+                var opts = inp.closest('.q-opts').querySelectorAll('.q-opt');
+                opts.forEach(function (l) { l.classList.remove('selected'); });
+                inp.closest('.q-opt').classList.add('selected');
+            } else if (inp.type === 'checkbox') {
+                inp.closest('.q-opt').classList.toggle('selected', inp.checked);
+            }
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', handleSubmit);
+    }
+
+    function handleSubmit() {
+        var empNoEl = document.getElementById('empNo');
+        var empNo = empFromUrl || (empNoEl ? empNoEl.value.trim() : '');
+        if (!empNo) { alert('请输入员工编号'); if (empNoEl) empNoEl.focus(); return; }
+
+        var answers = [];
+        var valid = true;
+        var cards = app.querySelectorAll('.sf-card[data-qid]');
+
+        cards.forEach(function (card) {
+            var qid = parseInt(card.dataset.qid);
+            var qtype = card.dataset.type;
+            var qtext = card.dataset.text;
+            var required = card.dataset.required === '1';
+            var answer = '';
+
+            if (qtype === 'text') {
+                answer = card.querySelector('.q-textarea').value.trim();
+            } else if (qtype === 'multi') {
+                var checked = card.querySelectorAll('input[type=checkbox]:checked');
+                answer = Array.from(checked).map(function (c) { return c.dataset.text; }).join('，');
+            } else {
+                var radio = card.querySelector('input[type=radio]:checked');
+                answer = radio ? radio.dataset.text : '';
+            }
+
+            if (required && !answer) {
+                alert('请完成第' + card.querySelector('.q-num').textContent.replace(/\s*\*/, '') + '题');
+                valid = false;
+                return;
+            }
+            answers.push({ questionId: qid, questionText: qtext, answer: answer });
+        });
+
+        if (!valid) return;
+
+        var btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = '提交中...';
+
+        fetch('/api/survey/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questionnaireId: surveyId, employeeNo: empNo, answers: JSON.stringify(answers) })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+            if (!json.success) throw new Error(json.message);
+            app.innerHTML =
+                '<div class="sf-success">' +
+                '<div class="sf-success-icon">✅</div>' +
+                '<div class="sf-success-title">提交成功！</div>' +
+                '<div class="sf-success-sub">感谢您参与《' + escHtml(detail.name) + '》<br>您的反馈已记录</div>' +
+                '</div>';
+        })
+        .catch(function (err) {
+            alert('提交失败：' + err.message);
+            btn.disabled = false;
+            btn.textContent = '提交问卷';
+        });
+    }
+
+    function escHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+})();
+</script>
+</body>
+</html>
